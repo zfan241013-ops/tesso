@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TESSO：面向全领域文本创作、整理与编辑的本地优先 AI 工作台。"
+    />
+    <meta name="app-version" content="0.1.0" />
+    <meta name="app-update-manifest" content="./version.json" />
+    <meta name="app-repository-url" content="" />
+    <title>TESSO · 通用文本编辑工作台</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="light" data-view="library" data-mobile-view="edit">
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4 4" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 6.5h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 3h8l4 4v14H6zM14 3v5h5" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-draft" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" />
+      </symbol>
+      <symbol id="i-export" viewBox="0 0 24 24">
+        <path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="m4 12 16-8-5 16-3-7zM12 13l8-9" />
+      </symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="19" cy="12" r="1" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M9 4h6l-1 5 4 3H6l4-3zM12 12v8" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="M10 13a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11 6.3M14 11a4 4 0 0 0-5.7 0L6 13.3a4 4 0 0 0 5.7 5.7l1.3-1.3" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="i-align-left" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 10h11M4 14h16M4 18h9" />
+      </symbol>
+      <symbol id="i-align-center" viewBox="0 0 24 24">
+        <path d="M4 6h16M7 10h10M4 14h16M8 18h8" />
+      </symbol>
+      <symbol id="i-align-right" viewBox="0 0 24 24">
+        <path d="M4 6h16M9 10h11M4 14h16M11 18h9" />
+      </symbol>
+      <symbol id="i-align-justify" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+      </symbol>
+      <symbol id="i-table" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4zM4 10h16M9 5v14M15 5v14" />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="m4 20 4.2-1 10.6-10.6-3.2-3.2L5 15.8zM14.2 6.6l3.2 3.2" />
+      </symbol>
+      <symbol id="i-format-painter" viewBox="0 0 24 24">
+        <path d="M5 4h11v6H5zM8 10v4h4v6h3v-6h-1v-4M5 7H3v4h2" />
+      </symbol>
+      <symbol id="i-cut" viewBox="0 0 24 24">
+        <circle cx="6.5" cy="17.5" r="2.5" />
+        <circle cx="17.5" cy="17.5" r="2.5" />
+        <path d="m8.3 15.7 7.4-11.2M15.7 15.7 8.3 4.5" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="11" height="11" rx="1" />
+        <path d="M16 8V5H5v11h3" />
+      </symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24">
+        <path d="M9 5H6v15h12V5h-3M9 4h6v4H9zM9 12h6M9 16h4" />
+      </symbol>
+      <symbol id="i-select-all" viewBox="0 0 24 24">
+        <path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h8v8H8z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <div class="app-menubar" aria-label="应用菜单栏">
+        <div class="menubar-brand">
+          <span class="menubar-logo"><img src="./favicon.svg" alt="" width="22" height="22" /></span>
+        </div>
+
+        <nav class="menubar-nav" aria-label="应用菜单">
+          <details class="menubar-item" id="dataMenu">
+            <summary>文件</summary>
+            <div class="menu-popover menubar-menu">
+              <button type="button" data-menu-command="new-article">
+                <strong>新建文档</strong>
+              </button>
+              <button type="button" data-menu-command="new-project">
+                <strong>新建项目</strong>
+              </button>
+              <span class="menu-divider"></span>
+              <button type="button" data-data-action="import-markdown">
+                <strong>打开文件</strong>
+              </button>
+              <span class="menu-divider"></span>
+              <button type="button" data-menu-command="save">
+                <strong>保存</strong>
+              </button>
+              <button type="button" data-menu-command="save-as">
+                <strong>另存为</strong>
+              </button>
+              <div class="menu-submenu">
+                <button
+                  type="button"
+                  class="submenu-toggle"
+                  data-submenu-toggle
+                  aria-expanded="false"
+                >
+                  <strong>导出</strong>
+                  <span class="submenu-arrow" aria-hidden="true">›</span>
+                </button>
+                <div class="submenu-options" hidden>
+                  <button type="button" data-data-action="export-text">TXT</button>
+                  <button type="button" data-data-action="export-markdown">Markdown</button>
+                </div>
+              </div>
+              <span class="menu-divider"></span>
+              <button type="button" data-data-action="backup">
+                <strong>备份全部数据</strong>
+              </button>
+              <button type="button" data-data-action="restore">
+                <strong>恢复本地备份</strong>
+              </button>
+            </div>
+          </details>
+
+          <details class="menubar-item" id="aboutMenu">
+            <summary>关于</summary>
+            <div class="menu-popover menubar-menu">
+              <button type="button" data-menu-command="about">
+                <strong>关于</strong>
+                <span>版本、数据与运行信息</span>
+              </button>
+              <button type="button" data-menu-command="settings">
+                <strong>设置</strong>
+                <span>主题、页面字号与 AI 接口</span>
+              </button>
+              <span class="menu-divider"></span>
+              <button type="button" data-menu-command="check-updates">
+                <strong>检查更新</strong>
+                <span>检查是否有新版本</span>
+              </button>
+              <button type="button" data-menu-command="open-github">
+                <strong>GitHub 仓库</strong>
+                <span>查看项目源码与版本发布</span>
+              </button>
+            </div>
+          </details>
+        </nav>
+
+      </div>
+
+      <header class="topbar">
+        <button class="brand" id="brandButton" type="button" aria-label="返回创作控制台">
+          <span class="brand-mark"><img src="./favicon.svg" alt="" width="32" height="32" /></span>
+          <span class="brand-copy">
+            <strong translate="no">TESSO</strong>
+            <span>通用文本编辑工作台</span>
+          </span>
+        </button>
+
+        <div class="topbar-context">
+          <nav class="breadcrumbs" id="breadcrumbs" aria-label="当前位置">
+            <span>创作控制台</span>
+          </nav>
+          <span class="save-status" id="saveStatus" aria-live="polite">已保存到本机</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="button button-quiet workspace-return" id="returnToWorkspace" type="button" hidden>
+            返回编辑
+          </button>
+          <label class="editor-font-size-control" title="正文字号">
+            <span class="editor-font-size-glyph" aria-hidden="true">Aa</span>
+            <select id="editorFontSizeInput" aria-label="正文字号">
+              <option value="12">12px</option>
+              <option value="14">14px</option>
+              <option value="16">16px</option>
+              <option value="18">18px</option>
+              <option value="20">20px</option>
+              <option value="22">22px</option>
+              <option value="24">24px</option>
+              <option value="28">28px</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <section class="library-view" id="libraryView" aria-label="创作控制台">
+        <aside class="library-sidebar">
+          <button class="button button-primary button-full" id="newArticleButton" type="button">
+            <svg class="icon"><use href="#i-plus"></use></svg>
+            新建文档
+          </button>
+
+          <nav class="library-nav" aria-label="文档筛选">
+            <button type="button" class="library-nav-item is-active" data-library-filter="recent">
+              <svg class="icon"><use href="#i-clock"></use></svg>
+              <span>最近编辑</span>
+            </button>
+            <button type="button" class="library-nav-item" data-library-filter="independent">
+              <svg class="icon"><use href="#i-file"></use></svg>
+              <span>独立文档</span>
+            </button>
+            <button type="button" class="library-nav-item" data-library-filter="drafts">
+              <svg class="icon"><use href="#i-draft"></use></svg>
+              <span>草稿箱</span>
+            </button>
+          </nav>
+
+          <div class="library-project-header">
+            <span>我的项目</span>
+            <button class="project-create-button" id="newProjectButton" type="button">
+              <svg class="icon"><use href="#i-plus"></use></svg>
+              <span>新建</span>
+            </button>
+          </div>
+          <div class="library-project-list" id="libraryProjectList"></div>
+        </aside>
+
+        <main class="library-main">
+          <div class="library-heading">
+            <div>
+              <p class="eyebrow">WORKSPACE</p>
+              <h1>今天写什么？</h1>
+              <p>从任何主题、草稿或参考资料开始，继续完成手上的内容。</p>
+            </div>
+          </div>
+
+          <div class="library-search-row">
+            <label class="search-box">
+              <svg class="icon"><use href="#i-search"></use></svg>
+              <input id="librarySearch" type="search" placeholder="搜索文档、项目或关键词" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <span id="libraryResultCount"></span>
+          </div>
+
+          <section class="library-section">
+            <div class="section-heading">
+              <div>
+                <h2 id="librarySectionTitle">最近编辑</h2>
+                <p id="librarySectionDescription">跨项目继续未完成的文档</p>
+              </div>
+            </div>
+            <div class="article-list" id="articleList"></div>
+          </section>
+
+          <section class="library-section project-overview" id="projectOverview">
+            <div class="section-heading">
+              <div>
+                <h2>我的项目</h2>
+                <p>围绕同一主题整理参考资料并管理多个文档</p>
+              </div>
+            </div>
+            <div class="project-grid" id="projectGrid"></div>
+          </section>
+        </main>
+      </section>
+
+      <section class="workspace-view" id="workspaceView" aria-label="写作工作台" hidden>
+        <nav class="mobile-tabs" aria-label="移动端工作区切换">
+          <button type="button" data-mobile-target="idea">构思</button>
+          <button type="button" data-mobile-target="edit">编辑</button>
+          <button type="button" data-mobile-target="assistant">AI 助手</button>
+        </nav>
+
+        <main class="workspace" id="workspace">
+          <aside class="idea-panel" aria-label="构思与资料区域">
+            <div class="panel-heading idea-heading">
+              <div>
+                <p class="eyebrow">IDEA WORKSPACE</p>
+                <h2>构思与资料</h2>
+              </div>
+              <span class="completion-badge" id="ideaProgress">0% 完整</span>
+            </div>
+
+            <nav class="idea-tabs" aria-label="构思区域页面">
+              <button type="button" class="is-active" data-idea-tab="brief">构思</button>
+              <button type="button" data-idea-tab="notes">笔记</button>
+              <button type="button" data-idea-tab="sources">资料</button>
+              <button type="button" data-idea-tab="outline">大纲</button>
+            </nav>
+
+            <div class="idea-scroll">
+              <section class="idea-tab-panel is-active" data-idea-panel="brief">
+                <div class="project-context" id="projectContext" hidden>
+                  <svg class="icon"><use href="#i-folder"></use></svg>
+                  <div>
+                    <span>所属项目</span>
+                    <strong id="projectContextName"></strong>
+                  </div>
+                </div>
+
+                <label class="field">
+                  <span>主题或内容背景</span>
+                  <input id="topicInput" data-idea-field="topic" type="text" placeholder="例如：产品方案、学习主题、旅行计划或文章选题" />
+                </label>
+                <label class="field">
+                  <span>核心内容</span>
+                  <textarea
+                    id="thesisInput"
+                    data-idea-field="thesis"
+                    rows="4"
+                    placeholder="写下核心内容、主要结论或希望传达的信息。必要时可区分事实与观点。"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  <span>切入角度</span>
+                  <textarea
+                    id="angleInput"
+                    data-idea-field="angle"
+                    rows="3"
+                    placeholder="从哪个角度、场景或问题展开？"
+                  ></textarea>
+                </label>
+                <div class="reader-tone-fields">
+                  <label class="field">
+                    <span>目标读者</span>
+                    <textarea
+                      id="audienceInput"
+                      data-idea-field="audience"
+                      rows="3"
+                      placeholder="例如：普通读者、团队成员、客户或学生；&#10;他们需要理解什么，或完成什么？"
+                    ></textarea>
+                  </label>
+                  <label class="field">
+                    <span>写作语气</span>
+                    <select id="toneInput" data-idea-field="tone">
+                      <option>冷静、准确</option>
+                      <option>专业、审慎</option>
+                      <option>锋利、直接</option>
+                      <option>温和、克制</option>
+                      <option>清晰、易读</option>
+                      <option>客观、严谨</option>
+                    </select>
+                  </label>
+                </div>
+              </section>
+
+              <section class="idea-tab-panel" data-idea-panel="notes">
+                <div class="panel-copy">
+                  <h3>零散笔记</h3>
+                  <p>记录尚未成形的观察、疑问和句子。AI 会把它作为上下文，但不会自动写入正文。</p>
+                </div>
+                <textarea
+                  class="notes-editor"
+                  id="notesInput"
+                  data-idea-field="notes"
+                  placeholder="从一个细节、一句引语或一个尚未回答的问题开始……"
+                ></textarea>
+                <div class="project-notes-card" id="projectNotesCard" hidden>
+                  <span>项目共享笔记</span>
+                  <p id="projectNotesText"></p>
+                </div>
+              </section>
+
+              <section class="idea-tab-panel" data-idea-panel="sources">
+                <div class="panel-copy panel-copy-row">
+                  <div>
+                    <h3>参考资料与来源</h3>
+                    <p>保留链接、来源与资料状态。尚未确认的内容会被明确标记。</p>
+                  </div>
+                  <button class="mini-button" id="addSourceButton" type="button">添加参考</button>
+                </div>
+                <div class="source-list" id="sourceList"></div>
+              </section>
+
+              <section class="idea-tab-panel" data-idea-panel="outline">
+                <div class="panel-copy">
+                  <h3>内容大纲</h3>
+                  <p>每行一个段落任务。先搭结构，再进入正文。</p>
+                </div>
+                <div class="outline-list" id="outlinePreview"></div>
+                <textarea
+                  class="outline-editor"
+                  id="outlineInput"
+                  data-idea-field="outline"
+                  rows="8"
+                  placeholder="用一个场景或问题开头&#10;说明背景与核心信息&#10;提出主要观点或结论&#10;补充依据或例子&#10;回应疑问并完成收束"
+                ></textarea>
+                <button class="button button-ai button-full" id="generateOutlineButton" type="button">
+                  <svg class="icon"><use href="#i-spark"></use></svg>
+                  让 AI 整理结构
+                </button>
+              </section>
+            </div>
+            <footer class="idea-panel-footer" id="ideaPanelFooter">
+              <button class="idea-next-button" id="ideaNextButton" type="button">
+                <span id="ideaNextLabel">下一步：笔记</span>
+                <svg class="icon"><use href="#i-chevron"></use></svg>
+              </button>
+            </footer>
+          </aside>
+
+          <div class="resize-handle" id="ideaResizeHandle" role="separator" aria-label="调整构思栏宽度"></div>
+
+          <section class="editor-panel" aria-label="文本编辑区域">
+            <div class="editor-document-bar">
+              <div class="document-status">
+                <button
+                  class="document-status-button"
+                  id="articleStatusButton"
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  aria-controls="articleStatusMenu"
+                >
+                  <span class="status-dot" id="articleStatusDot" data-status="draft"></span>
+                  <span class="document-status-label" id="articleStatusLabel">草稿</span>
+                  <svg class="icon document-status-chevron" aria-hidden="true">
+                    <use href="#i-chevron"></use>
+                  </svg>
+                </button>
+                <div class="document-status-menu" id="articleStatusMenu" role="menu" hidden>
+                  <button type="button" role="menuitemradio" aria-checked="true" data-article-status="draft">
+                    <span class="status-dot" data-status="draft"></span>
+                    <span>草稿</span>
+                    <svg class="icon status-option-check" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </button>
+                  <button type="button" role="menuitemradio" aria-checked="false" data-article-status="reviewing">
+                    <span class="status-dot" data-status="reviewing"></span>
+                    <span>审阅中</span>
+                    <svg class="icon status-option-check" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </button>
+                  <button type="button" role="menuitemradio" aria-checked="false" data-article-status="completed">
+                    <span class="status-dot" data-status="completed"></span>
+                    <span>已完成</span>
+                    <svg class="icon status-option-check" aria-hidden="true"><use href="#i-check"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <button class="mini-button" id="articleMenuButton" type="button">
+                文档信息
+              </button>
+            </div>
+
+            <div class="editor-toolbar" id="editorToolbar" role="toolbar" aria-label="文本格式">
+              <div class="toolbar-group">
+                <button type="button" data-command="undo" title="撤销" aria-label="撤销">↶</button>
+                <button type="button" data-command="redo" title="重做" aria-label="重做">↷</button>
+                <button
+                  type="button"
+                  class="toolbar-icon-button"
+                  data-clipboard-action="cut"
+                  title="剪切"
+                  aria-label="剪切"
+                >
+                  <svg class="icon"><use href="#i-cut"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="toolbar-icon-button"
+                  data-clipboard-action="copy"
+                  title="复制"
+                  aria-label="复制"
+                >
+                  <svg class="icon"><use href="#i-copy"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="toolbar-icon-button"
+                  data-clipboard-action="paste"
+                  title="粘贴"
+                  aria-label="粘贴"
+                >
+                  <svg class="icon"><use href="#i-paste"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="toolbar-icon-button"
+                  data-clipboard-action="selectAll"
+                  title="全选正文"
+                  aria-label="全选正文"
+                >
+                  <svg class="icon"><use href="#i-select-all"></use></svg>
+                </button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <div class="toolbar-group">
+                <button type="button" data-command="bold" title="加粗" aria-label="加粗"><strong>B</strong></button>
+                <button type="button" data-command="italic" title="斜体" aria-label="斜体"><em>I</em></button>
+                <button type="button" data-command="underline" title="下划线" aria-label="下划线"><u>U</u></button>
+                <button type="button" data-command="strikeThrough" title="删除线" aria-label="删除线"><s>S</s></button>
+                <div class="toolbar-color">
+                  <button
+                    id="textColorButton"
+                    class="color-toggle"
+                    type="button"
+                    title="应用或关闭文字颜色"
+                    aria-label="应用或关闭文字颜色"
+                  >
+                    <span class="color-glyph" id="textColorGlyph">A</span>
+                  </button>
+                  <label class="color-picker-trigger" title="选择文字颜色">
+                    <input id="textColorInput" type="color" value="#315e91" aria-label="选择文字颜色" />
+                    <span class="color-caret" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <div class="toolbar-color">
+                  <button
+                    id="highlightColorButton"
+                    class="color-toggle"
+                    type="button"
+                    title="应用或关闭高亮颜色"
+                    aria-label="应用或关闭高亮颜色"
+                  >
+                    <span class="color-glyph is-highlight" id="highlightColorGlyph">A</span>
+                  </button>
+                  <label class="color-picker-trigger" title="选择高亮颜色">
+                    <input
+                      id="highlightColorInput"
+                      type="color"
+                      value="#fff1a8"
+                      aria-label="选择高亮颜色"
+                    />
+                    <span class="color-caret" aria-hidden="true"></span>
+                  </label>
+                </div>
+                <button type="button" data-command="removeFormat" title="清除格式" aria-label="清除格式">
+                  Tx
+                </button>
+                <button
+                  id="formatPainterButton"
+                  class="toolbar-icon-button"
+                  type="button"
+                  title="格式刷：先选中源格式，再选择目标文字"
+                  aria-label="格式刷"
+                  aria-pressed="false"
+                >
+                  <svg class="icon"><use href="#i-format-painter"></use></svg>
+                </button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <div class="toolbar-group">
+                <button type="button" data-block="p" title="正文">正文</button>
+                <button type="button" data-block="h2" title="二级标题">H2</button>
+                <button type="button" data-block="h3" title="三级标题">H3</button>
+                <button type="button" data-command="formatBlock" data-value="blockquote" title="引用">“”</button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <div class="toolbar-group">
+                <button type="button" data-align="justifyLeft" title="左对齐" aria-label="左对齐">
+                  <svg class="icon"><use href="#i-align-left"></use></svg>
+                </button>
+                <button type="button" data-align="justifyCenter" title="居中" aria-label="居中">
+                  <svg class="icon"><use href="#i-align-center"></use></svg>
+                </button>
+                <button type="button" data-align="justifyRight" title="右对齐" aria-label="右对齐">
+                  <svg class="icon"><use href="#i-align-right"></use></svg>
+                </button>
+                <button type="button" data-align="justifyFull" title="两端对齐" aria-label="两端对齐">
+                  <svg class="icon"><use href="#i-align-justify"></use></svg>
+                </button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <div class="toolbar-group">
+                <button type="button" data-command="insertUnorderedList" title="无序列表">•</button>
+                <button type="button" data-command="insertOrderedList" title="有序列表">1.</button>
+                <button type="button" data-command="outdent" title="减少缩进" aria-label="减少缩进">⇤</button>
+                <button type="button" data-command="indent" title="增加缩进" aria-label="增加缩进">⇥</button>
+                <button type="button" id="linkButton" title="插入链接" aria-label="插入链接">
+                  <svg class="icon"><use href="#i-link"></use></svg>
+                </button>
+                <button type="button" id="tableButton" title="插入表格" aria-label="插入表格">
+                  <svg class="icon"><use href="#i-table"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="insert-rule-button"
+                  data-command="insertHorizontalRule"
+                  title="插入分隔线"
+                  aria-label="插入分隔线"
+                >
+                  —
+                </button>
+                <button type="button" data-command="superscript" title="上标" aria-label="上标">X²</button>
+                <button type="button" data-command="subscript" title="下标" aria-label="下标">X₂</button>
+              </div>
+              <span class="toolbar-spacer"></span>
+              <button type="button" class="find-button" id="findButton">查找与替换</button>
+            </div>
+            <div
+              class="editor-toolbar-scrollbar"
+              id="editorToolbarScrollbar"
+              role="scrollbar"
+              tabindex="0"
+              aria-label="横向滑动格式工具栏"
+              aria-controls="editorToolbar"
+              aria-orientation="horizontal"
+              aria-valuemin="0"
+              aria-valuenow="0"
+            >
+              <span
+                class="editor-toolbar-scroll-thumb"
+                id="editorToolbarScrollThumb"
+                aria-hidden="true"
+              ></span>
+            </div>
+
+            <div class="find-replace-bar" id="findReplaceBar" hidden>
+              <label>
+                <span>查找</span>
+                <input id="findInput" type="text" autocomplete="off" />
+              </label>
+              <label>
+                <span>替换</span>
+                <input id="replaceInput" type="text" autocomplete="off" />
+              </label>
+              <button class="mini-button" id="findNextButton" type="button">下一个</button>
+              <button class="mini-button" id="replaceOneButton" type="button">替换</button>
+              <button class="mini-button" id="replaceAllButton" type="button">全部替换</button>
+              <button class="mini-icon-button" id="closeFindButton" type="button" aria-label="关闭查找">
+                <svg class="icon"><use href="#i-close"></use></svg>
+              </button>
+            </div>
+
+            <div class="writing-stage">
+              <article class="paper">
+                <div class="paper-kicker">
+                  <span id="paperType">DOCUMENT</span>
+                  <span id="paperUpdated"></span>
+                </div>
+                <textarea
+                  class="title-input"
+                  id="titleInput"
+                  rows="1"
+                  placeholder="输入清晰、准确的标题"
+                  aria-label="文档标题"
+                ></textarea>
+                <p class="title-guidance">标题应准确概括内容，避免夸张、含糊或误导。</p>
+                <div class="paper-rule"></div>
+                <div
+                  class="article-editor"
+                  id="editor"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-multiline="true"
+                  aria-label="文档正文"
+                  spellcheck="true"
+                ></div>
+                <footer class="paper-footer">
+                  <span id="wordCount">0 字</span>
+                  <span id="characterCount">0 字符</span>
+                  <span id="readingTime">约 1 分钟</span>
+                  <span>自动保存已开启</span>
+                </footer>
+              </article>
+            </div>
+          </section>
+
+          <div class="resize-handle" id="assistantResizeHandle" role="separator" aria-label="调整 AI 栏宽度"></div>
+
+          <aside class="assistant-panel" aria-label="AI 编辑助手">
+            <div class="panel-heading assistant-heading">
+              <div>
+                <p class="eyebrow ai-eyebrow">AI ASSISTANT</p>
+                <h2>编辑助手</h2>
+              </div>
+            </div>
+
+            <div class="assistant-model-row">
+              <span class="model-status">
+                <span class="status-dot"></span>
+                <span id="modelStatusText">本地演示模式</span>
+              </span>
+              <span class="context-label">读取：文档 + 构思 + 参考资料</span>
+              <button class="ai-usage-button" id="aiUsageButton" type="button">用量</button>
+            </div>
+
+            <nav class="assistant-tabs" aria-label="AI 助手模式">
+              <button class="is-active" type="button" data-assistant-tab="chat">对话</button>
+              <button type="button" data-assistant-tab="tools">快捷工具</button>
+            </nav>
+
+            <div class="assistant-body">
+              <section class="assistant-tab-panel is-active" data-assistant-panel="chat">
+                <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+                <div class="chat-suggestions" id="chatSuggestions">
+                  <button type="button" data-chat-prompt="检查这份文档的结构、逻辑和表达是否完整，但不要改变我的核心意思。">
+                    检查结构与逻辑
+                  </button>
+                  <button type="button" data-chat-prompt="指出文中哪些内容属于事实、推断、假设或个人观点，并标出需要进一步确认的部分。">
+                    区分信息与观点
+                  </button>
+                  <button type="button" data-chat-prompt="结合左侧资料，给我三个可以补充论据、案例或事实依据的资料来源方向。">
+                    补充参考方向
+                  </button>
+                </div>
+                <form class="chat-composer" id="chatForm">
+                  <textarea
+                    id="chatInput"
+                    rows="3"
+                    placeholder="和 AI 讨论当前文档，不会直接修改正文"
+                    aria-label="与 AI 对话"
+                  ></textarea>
+                  <div class="composer-footer">
+                    <span>Enter 发送 · Shift+Enter 换行</span>
+                    <button type="submit" aria-label="发送">
+                      <svg class="icon"><use href="#i-send"></use></svg>
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="assistant-tab-panel" data-assistant-panel="tools">
+                <div class="tool-grid">
+                  <button type="button" class="ai-tool-card" data-ai-action="continue">
+                    <strong>续写</strong><span>沿着当前判断继续</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="rewrite">
+                    <strong>改写</strong><span>换一种更清楚的表达</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="polish">
+                    <strong>润色</strong><span>保留原意，收紧文字</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="expand">
+                    <strong>扩写</strong><span>补足推理与过渡</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="shorten">
+                    <strong>缩写</strong><span>提高信息密度</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="tone">
+                    <strong>调整语气</strong><span>更专业、克制或锐利</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="title">
+                    <strong>生成标题</strong><span>准确而有张力</span>
+                  </button>
+                  <button type="button" class="ai-tool-card" data-ai-action="challenge">
+                    <strong>检查逻辑</strong><span>寻找漏洞和反例</span>
+                  </button>
+                </div>
+                <div class="tool-context-row" id="toolContextRow">
+                  <span class="tool-context-icon" aria-hidden="true">
+                    <svg class="icon"><use href="#i-spark"></use></svg>
+                  </span>
+                  <div class="tool-context-copy">
+                    <span class="tool-context-title">写作范围</span>
+                    <span id="toolSelectionText">未选中文字：将使用全文</span>
+                  </div>
+                  <button type="button" id="clearToolSelection">
+                    <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                    <span id="clearToolSelectionLabel">使用全文</span>
+                  </button>
+                </div>
+                <label class="field custom-tool-field">
+                  <span>额外要求</span>
+                  <textarea id="toolInstruction" rows="3" placeholder="例如：保留原有事实，语气更克制。"></textarea>
+                </label>
+                <button class="button button-ai button-full" id="customToolButton" type="button">
+                  按要求处理
+                </button>
+
+                <section class="ai-result-card" id="aiResultCard" hidden>
+                  <div class="ai-result-heading">
+                    <div>
+                      <span>AI 建议</span>
+                      <small id="aiResultMode">演示模式</small>
+                    </div>
+                    <button type="button" id="copyAIResult">复制</button>
+                  </div>
+                  <div class="ai-result-text" id="aiResultText"></div>
+                  <div class="ai-result-original" id="aiResultOriginal" hidden>
+                    <span>原文</span>
+                    <p id="aiOriginalText"></p>
+                  </div>
+                  <div class="ai-result-actions">
+                    <button class="button button-primary" id="applyAIResult" type="button">确认替换</button>
+                    <button class="button button-secondary" id="insertAIResult" type="button">插入光标处</button>
+                    <button class="button button-quiet" id="discardAIResult" type="button">舍弃</button>
+                  </div>
+                </section>
+              </section>
+            </div>
+          </aside>
+        </main>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="project-action-menu" id="projectActionMenu" popover role="menu">
+      <p class="project-action-menu-title" id="projectActionMenuTitle"></p>
+      <button type="button" role="menuitem" data-project-action="rename">
+        <svg class="icon"><use href="#i-edit"></use></svg>
+        <span>重命名</span>
+      </button>
+      <button type="button" role="menuitem" data-project-action="pin">
+        <svg class="icon"><use href="#i-pin"></use></svg>
+        <span id="projectPinActionLabel">置顶</span>
+      </button>
+      <span class="menu-divider"></span>
+      <button class="is-danger" type="button" role="menuitem" data-project-action="delete">
+        <svg class="icon"><use href="#i-trash"></use></svg>
+        <span>删除项目</span>
+      </button>
+    </div>
+
+    <dialog id="articleDialog" class="app-dialog">
+      <form id="articleForm" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">NEW DOCUMENT</p>
+            <h2>新建文档</h2>
+          </div>
+          <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <p class="dialog-intro">独立文档不依赖项目；也可以将文档放入已有项目。</p>
+        <label class="field">
+          <span>文档标题</span>
+          <input id="newArticleTitle" type="text" placeholder="可稍后修改" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>归属</span>
+          <select id="newArticleProject"></select>
+        </label>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel" formnovalidate>取消</button>
+          <button class="button button-primary" value="create">创建并开始编辑</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="projectDialog" class="app-dialog">
+      <form id="projectForm" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">PROJECT</p>
+            <h2 id="projectDialogTitle">新建项目</h2>
+          </div>
+          <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <p class="dialog-intro" id="projectDialogIntro">
+          项目用于围绕同一主题持续整理资料，并容纳多篇文档。
+        </p>
+        <label class="field">
+          <span>项目名称</span>
+          <input id="projectNameInput" type="text" required placeholder="例如：个人知识库、产品方案或系列文档" autocomplete="off" />
+        </label>
+        <label class="field" id="projectDescriptionField">
+          <span>项目简介</span>
+          <textarea id="projectDescriptionInput" rows="3" placeholder="项目范围、核心问题或长期目标"></textarea>
+        </label>
+        <label class="field" id="projectNotesField">
+          <span>共享笔记</span>
+          <textarea id="projectNotesInput" rows="5" placeholder="项目层面的背景、线索和待确认问题"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel" formnovalidate>取消</button>
+          <button class="button button-primary" id="projectSaveButton" value="save">保存项目</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="sourceDialog" class="app-dialog source-dialog">
+      <form id="sourceForm" method="dialog">
+        <header class="source-dialog-header">
+          <div class="dialog-heading">
+            <div>
+              <p class="eyebrow">SOURCE</p>
+              <h2 id="sourceDialogTitle">添加参考资料</h2>
+            </div>
+            <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭">
+              <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="source-dialog-body">
+          <section class="settings-section" aria-labelledby="sourceInfoTitle">
+            <div class="settings-section-heading">
+              <span class="settings-section-icon source-section-icon" aria-hidden="true">资</span>
+              <div>
+                <h3 id="sourceInfoTitle">资料信息</h3>
+                <p>填写标题、来源与资料状态</p>
+              </div>
+            </div>
+
+            <div class="source-import-row">
+              <button class="button button-secondary" id="sourceHtmlImportButton" type="button">
+                导入本地 HTML
+              </button>
+              <span id="sourceHtmlFileName">可选：提取网页正文并作为参考资料保存</span>
+            </div>
+
+            <div class="source-fields-grid">
+              <label class="settings-field source-field-wide">
+                <span>资料标题</span>
+                <input
+                  id="sourceTitleInput"
+                  type="text"
+                  required
+                  placeholder="书籍、文件、网页或资料名称"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="settings-field source-field-wide">
+                <span>来源链接</span>
+                <input id="sourceUrlInput" type="url" placeholder="https://" />
+              </label>
+              <label class="settings-field">
+                <span>作者或出处</span>
+                <input id="sourcePublisherInput" type="text" placeholder="作者、机构或出处" />
+              </label>
+              <label class="settings-field">
+                <span>资料状态</span>
+                <select id="sourceVerificationInput">
+                  <option value="unverified">待确认</option>
+                  <option value="verified">已确认</option>
+                  <option value="disputed">有争议</option>
+                </select>
+              </label>
+              <label class="settings-field source-field-wide">
+                <span>备注</span>
+                <textarea
+                  id="sourceNotesInput"
+                  rows="3"
+                  placeholder="关键信息、适用范围或核验说明"
+                ></textarea>
+              </label>
+              <label class="settings-field source-field-wide" id="sourceOwnerField">
+                <span>资料归属</span>
+                <select id="sourceOwnerInput">
+                  <option value="article">仅当前文档</option>
+                  <option value="project">整个项目共享</option>
+                </select>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <footer class="source-dialog-actions">
+          <button class="button button-quiet" value="cancel" formnovalidate>取消</button>
+          <button class="button button-primary" value="save">保存资料</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="aiUsageDialog" class="app-dialog usage-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">AI USAGE</p>
+            <h2>调用记录与用量</h2>
+          </div>
+          <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <p class="dialog-intro">
+          记录最近 80 次成功或失败的模型请求。Token 数据由供应商返回，费用请以供应商账单为准。
+        </p>
+        <div class="usage-summary">
+          <div class="usage-summary-card">
+            <span>调用次数</span>
+            <strong id="usageCallCount">0</strong>
+          </div>
+          <div class="usage-summary-card">
+            <span>总 Token</span>
+            <strong id="usageTokenCount">0</strong>
+          </div>
+          <div class="usage-summary-card">
+            <span>成功</span>
+            <strong id="usageSuccessCount">0</strong>
+          </div>
+        </div>
+        <div class="usage-list-heading">
+          <span>最近记录</span>
+          <span id="usageLastUpdated"></span>
+        </div>
+        <div class="usage-list" id="aiUsageList"></div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" id="clearUsageLogsButton" type="button">清空记录</button>
+          <span class="toolbar-spacer"></span>
+          <button class="button button-primary" value="cancel">关闭</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="appSettingsDialog" class="app-dialog settings-dialog">
+      <form method="dialog">
+        <div class="settings-shell">
+          <aside class="settings-sidebar">
+            <div class="settings-sidebar-heading">
+              <span class="settings-sidebar-mark"><img src="./favicon.svg" alt="" width="32" height="32" /></span>
+              <div>
+                <strong>应用设置</strong>
+                <span translate="no">TESSO</span>
+              </div>
+            </div>
+
+            <p class="settings-sidebar-label">个人</p>
+            <nav class="settings-tabs" role="tablist" aria-label="设置分类">
+              <button
+                type="button"
+                class="is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="settingsPanelAppearance"
+                data-settings-tab="appearance"
+              >
+                <span class="settings-tab-icon">Aa</span>
+                <span>外观</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="settingsPanelShortcuts"
+                data-settings-tab="shortcuts"
+              >
+                <span class="settings-tab-icon">键</span>
+                <span>快捷键</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="settingsPanelAi"
+                data-settings-tab="ai"
+              >
+                <span class="settings-tab-icon is-ai">AI</span>
+                <span>AI 接口</span>
+              </button>
+            </nav>
+          </aside>
+
+          <div class="settings-main">
+            <header class="settings-main-header">
+              <div>
+                <p class="eyebrow" id="settingsPanelEyebrow">APPEARANCE</p>
+                <h2 id="settingsPanelTitle">外观</h2>
+              </div>
+              <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭设置">
+                <svg class="icon"><use href="#i-close"></use></svg>
+              </button>
+            </header>
+
+            <div class="settings-main-body">
+              <section
+                class="settings-panel is-active"
+                id="settingsPanelAppearance"
+                role="tabpanel"
+                data-settings-panel="appearance"
+              >
+                <h3 class="settings-group-title">显示</h3>
+                <div class="settings-card">
+                  <div class="settings-row">
+                    <div class="settings-row-copy">
+                      <strong>全局字体</strong>
+                      <span>统一界面与正文使用字体</span>
+                    </div>
+                    <label class="settings-field settings-control">
+                      <select id="globalFontInput" aria-label="全局字体">
+                        <optgroup label="清晰黑体">
+                          <option value="yahei">微软雅黑 UI（清晰推荐）</option>
+                          <option value="noto">思源黑体 / Noto Sans</option>
+                          <option value="dengxian">等线</option>
+                          <option value="stxihei">华文细黑</option>
+                          <option value="youyuan">幼圆</option>
+                          <option value="jhenghei">微软正黑体</option>
+                        </optgroup>
+                        <optgroup label="宋体与阅读字体">
+                          <option value="song">宋体</option>
+                          <option value="notoSerif">思源宋体 / Noto Serif</option>
+                          <option value="fangsong">仿宋</option>
+                        </optgroup>
+                        <optgroup label="书法字体">
+                          <option value="kai">楷体</option>
+                          <option value="stkaiti">华文楷体</option>
+                          <option value="lxgw">霞鹜文楷</option>
+                          <option value="lisu">隶书</option>
+                        </optgroup>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="settings-row settings-row-preview">
+                    <div class="settings-row-copy">
+                      <strong>字体预览</strong>
+                      <span>查看当前字体效果</span>
+                    </div>
+                    <div class="settings-font-preview" id="globalFontPreview">
+                      跨领域文本创作、整理与编辑　Aa　123
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <div class="settings-row-copy">
+                      <strong>外观主题</strong>
+                      <span>选择界面配色与风格</span>
+                    </div>
+                    <label class="settings-field settings-control">
+                      <select id="appearanceThemeInput" aria-label="外观主题">
+                        <option value="light">白</option>
+                        <option value="google-red">红</option>
+                        <option value="google-orange">橙</option>
+                        <option value="google-amber">暖黄</option>
+                        <option value="google-green">绿</option>
+                        <option value="google-teal">青</option>
+                        <option value="google-blue">蓝</option>
+                        <option value="google-indigo">靛蓝</option>
+                        <option value="google-purple">紫</option>
+                        <option value="google-pink">粉</option>
+                        <option value="dark">黑</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="settings-row">
+                    <div class="settings-row-copy">
+                      <strong>页面字号</strong>
+                      <span>调整整个页面的显示比例</span>
+                    </div>
+                    <label class="settings-field settings-control">
+                      <select id="pageFontSizeInput" aria-label="页面字号">
+                        <option value="compact">紧凑（90%）</option>
+                        <option value="standard">标准（100%）</option>
+                        <option value="large">大（110%）</option>
+                        <option value="extra">特大（120%）</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="settings-row">
+                    <div class="settings-row-copy">
+                      <strong>语言</strong>
+                      <span>选择应用界面的语言偏好</span>
+                    </div>
+                    <label class="settings-field settings-control">
+                      <select id="languageInput" aria-label="语言">
+                        <option value="zh-CN">简体中文</option>
+                        <option value="en">English</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="settings-panel"
+                id="settingsPanelShortcuts"
+                role="tabpanel"
+                data-settings-panel="shortcuts"
+                hidden
+              >
+                <div class="settings-group-heading">
+                  <div>
+                    <h3 class="settings-group-title">编辑操作</h3>
+                    <p>点击输入框后按下组合键，留空表示不启用</p>
+                  </div>
+                  <button
+                    class="button button-quiet"
+                    id="resetShortcutSettingsButton"
+                    type="button"
+                  >
+                    恢复默认
+                  </button>
+                </div>
+                <div class="settings-card settings-shortcut-card">
+                  <div class="shortcut-grid" id="shortcutSettingsList"></div>
+                </div>
+              </section>
+
+              <section
+                class="settings-panel"
+                id="settingsPanelAi"
+                role="tabpanel"
+                data-settings-panel="ai"
+                hidden
+              >
+                <h3 class="settings-group-title">接口配置</h3>
+                <div class="settings-card settings-ai-card">
+                  <div class="settings-row">
+                    <div class="settings-row-copy">
+                      <strong>服务商</strong>
+                      <span>选择 API 服务商</span>
+                    </div>
+                    <label class="settings-field settings-control">
+                      <select id="providerInput" aria-label="服务商">
+                        <optgroup label="国内服务商">
+                          <option value="deepseek">DeepSeek</option>
+                          <option value="qwen">通义千问 Qwen</option>
+                          <option value="zhipu">智谱 GLM</option>
+                          <option value="moonshot">Kimi / Moonshot</option>
+                          <option value="siliconflow">硅基流动 SiliconFlow</option>
+                        </optgroup>
+                        <optgroup label="国际服务商">
+                          <option value="openai">OpenAI</option>
+                          <option value="gemini">Google Gemini</option>
+                        </optgroup>
+                        <optgroup label="其他">
+                          <option value="custom">自定义兼容接口</option>
+                        </optgroup>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="settings-row settings-row-wide">
+                    <p class="provider-hint" id="providerHint">
+                      DeepSeek 使用 OpenAI 兼容接口，请填写账号可用的模型名称。
+                    </p>
+                  </div>
+
+                  <div class="settings-row settings-row-ai-fields">
+                    <div class="settings-row-copy">
+                      <strong>接口地址与模型</strong>
+                      <span>填写接口地址和可用模型名称</span>
+                    </div>
+                    <div class="settings-ai-pair">
+                      <label class="settings-field">
+                        <span>接口地址</span>
+                        <input
+                          id="endpointInput"
+                          type="url"
+                          placeholder="https://api.deepseek.com"
+                        />
+                      </label>
+                      <label class="settings-field">
+                        <span>模型</span>
+                        <input
+                          id="modelInput"
+                          type="text"
+                          placeholder="请输入模型名称"
+                          autocomplete="off"
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="settings-row">
+                    <div class="settings-row-copy">
+                      <strong>API Key</strong>
+                      <span>仅保存在本次会话</span>
+                    </div>
+                    <label class="settings-field settings-control">
+                      <input
+                        id="apiKeyInput"
+                        type="password"
+                        placeholder="请输入 API Key"
+                        autocomplete="off"
+                      />
+                    </label>
+                  </div>
+
+                  <div class="settings-row settings-row-connection">
+                    <div class="settings-row-copy">
+                      <strong>连接测试</strong>
+                      <span
+                        class="connection-test-status"
+                        id="connectionTestStatus"
+                        aria-live="polite"
+                      >
+                        尚未测试
+                      </span>
+                    </div>
+                    <div class="settings-connection-actions">
+                      <button class="button button-quiet" id="clearAIConfigButton" type="button">
+                        清除密钥
+                      </button>
+                      <button
+                        class="button button-secondary"
+                        id="testConnectionButton"
+                        type="button"
+                      >
+                        测试连接
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <footer class="settings-main-actions">
+              <button class="button button-quiet" value="cancel" formnovalidate>取消</button>
+              <button class="button button-primary" id="saveAppSettingsButton" value="save">
+                保存设置
+              </button>
+            </footer>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="aboutDialog" class="app-dialog about-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div class="about-brand">
+            <img class="about-brand-mark" src="./favicon.svg" alt="" width="48" height="48" />
+            <div>
+              <p class="eyebrow">ABOUT</p>
+              <h2 translate="no">TESSO</h2>
+            </div>
+          </div>
+          <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <p class="about-version">版本 0.1.0 · 本地优先文本工作台</p>
+        <div class="about-grid">
+          <div>
+            <span>产品定位</span>
+            <strong>跨领域文本创作、整理与编辑</strong>
+          </div>
+          <div>
+            <span>数据方式</span>
+            <strong>Windows 与 Android 独立保存</strong>
+          </div>
+          <div>
+            <span>AI 接口</span>
+            <strong>DeepSeek / OpenAI / 自定义</strong>
+          </div>
+          <div>
+            <span>当前运行</span>
+            <strong id="aboutRuntime">Web 工作区</strong>
+          </div>
+        </div>
+        <p class="about-note">
+          TESSO 不会自动把 AI 生成内容写入正文。重要事实、引语和参考资料请由用户核验。
+        </p>
+        <div class="dialog-actions">
+          <span class="toolbar-spacer"></span>
+          <button class="button button-primary" value="cancel">关闭</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="updateDialog" class="app-dialog update-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">UPDATE</p>
+            <h2>检查更新</h2>
+          </div>
+          <button class="mini-icon-button" value="cancel" formnovalidate aria-label="关闭">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+
+        <section class="update-overview">
+          <span class="update-overview-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-export"></use></svg>
+          </span>
+          <div>
+            <strong id="updateSummaryTitle">正在获取最新版本信息…</strong>
+            <p id="updateSummaryDescription">连接到更新清单并比较版本。</p>
+          </div>
+        </section>
+
+        <div class="update-version-grid">
+          <div>
+            <span>当前版本</span>
+            <strong id="updateCurrentVersion">0.1.0</strong>
+          </div>
+          <div>
+            <span>最新版本</span>
+            <strong id="updateLatestVersion">—</strong>
+          </div>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="checkUpdatesButton" type="button">
+            重新检查
+          </button>
+          <span class="toolbar-spacer"></span>
+          <a
+            class="button button-primary about-update-link"
+            id="downloadUpdateButton"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            获取更新
+          </a>
+          <button class="button button-quiet" value="cancel">关闭</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirmDialog" class="app-dialog confirm-dialog">
+      <form method="dialog">
+        <p class="eyebrow" id="confirmEyebrow">CONFIRM</p>
+        <h2 id="confirmTitle">确认操作</h2>
+        <p class="confirm-message" id="confirmMessage"></p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel">取消</button>
+          <button class="button button-danger" id="confirmActionButton" value="confirm">确认</button>
+        </div>
+      </form>
+    </dialog>
+
+    <input id="backupFileInput" type="file" accept="application/json,.json" hidden />
+    <input id="markdownFileInput" type="file" accept="text/markdown,text/plain,.md,.markdown,.txt" hidden />
+    <input id="sourceHtmlFileInput" type="file" accept="text/html,.html,.htm" hidden />
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
