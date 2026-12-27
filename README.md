@@ -1,4 +1,8 @@
 <p align="center">
+  <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <img src="web/favicon.svg" width="112" height="112" alt="TESSO 标志" />
 </p>
 
@@ -7,6 +11,14 @@
 <p align="center">
   <strong>本地优先的全领域文本创作、整理与编辑工作台</strong><br />
   Web · Windows · Android
+</p>
+
+<p align="center">
+  <a href="https://zfan241013-ops.github.io/tesso/"><strong>在线 Demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/zfan241013-ops/tesso/releases/tag/v0.1.0"><strong>下载</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/zfan241013-ops/tesso"><strong>GitHub</strong></a>
 </p>
 
 <p align="center">
@@ -22,6 +34,12 @@ TESSO 把**资料收集、构思整理、正文编辑与 AI 助手**放进同一
 当前版本：`0.1.0`
 
 ---
+
+## 演示
+
+<p align="center">
+  <img src="docs/demo/tesso-demo.gif" alt="TESSO 操作演示" />
+</p>
 
 ## 核心特性
 
@@ -148,7 +166,10 @@ Web、桌面与 Android 复用同一套前端源码，界面与交互保持一�
 │  ├─ Cargo.toml
 │  └─ Cargo.lock
 ├─ android/             Capacitor Android 工程与各密度启动图标
-├─ docs/screenshots/    README 界面截图
+├─ docs/
+│  ├─ screenshots/     README 界面截图
+│  ├─ demo/            操作演示 GIF 与封面图
+│  └─ launch/          V2EX / 少数派 / Show HN / X 发布文案草稿
 ├─ releases/            本机构建产物（不纳入 Git）
 ├─ work/                本地验证脚本、截图与临时数据（不纳入 Git）
 ├─ package.json         npm 脚本与 Tauri / Capacitor 开发依赖
@@ -196,12 +217,12 @@ Debug APK 输出到 `android/app/build/outputs/apk/debug/app-debug.apk`。Androi
 ### 版本与发布状态
 
 - 当前版本为 `0.1.0`，处于早期迭代阶段。
-- 2026-12-27 已基于 TESSO 当前源码重新构建 Windows x64 安装包，并附在
+- 2026-12-27 已基于 TESSO 当前源码重新构建 Windows x64 与 Android 安装包，并附在
   [GitHub Release v0.1.0](https://github.com/zfan241013-ops/tesso/releases/tag/v0.1.0)：
   - `TESSO-Windows-0.1.0-x64-setup.exe`：用户级 NSIS 安装包，双击安装，不需要管理员权限。
   - `TESSO-Windows-0.1.0-portable.exe`：免安装便携版。
-  - 两个包的 SHA-256 校验值见 `releases/SHA256SUMS.txt`；Windows 包未做商业代码签名，首次运行可能出现 SmartScreen 提示。
-- Android APK 尚未按 TESSO 新品牌重新构建，本版本暂不提供带新品牌的 Android 安装包；源码中的 Android 工程与图标已更新，可按下方 Android 构建步骤生成。
+  - `TESSO-Android-0.1.0-debug.apk`：Android Debug 签名测试包，最低 Android 8.0（API 26），包名 `com.newswriter.app`，仅用于安装测试，不用于应用商店发布。
+  - 三个包的 SHA-256 校验值见 `releases/SHA256SUMS.txt`；Windows 包未做商业代码签名，首次运行可能出现 SmartScreen 提示。
 
 ---
 
