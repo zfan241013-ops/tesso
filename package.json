@@ -1,0 +1,21 @@
+{
+  "name": "tesso",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "TESSO - local-first AI writing and editing workspace",
+  "scripts": {
+    "serve": "node web/serve.mjs",
+    "tauri": "tauri",
+    "cap": "cap",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1",
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

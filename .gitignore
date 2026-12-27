@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Local toolchain and Rust/Tauri build output
+.cargo/
+target/
+.tauri/
+src-tauri/gen/
+
+# Android generated files
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+.capacitor/
+
+# Generated release binaries
+releases/
+*.exe
+*.msi
+*.apk
+*.pdb
+
+# Local tests, screenshots and build helper artifacts
+work/
+*.log
+
+# Local secrets and machine-specific configuration
+.env
+.env.*
+*.key
+*.pem
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
